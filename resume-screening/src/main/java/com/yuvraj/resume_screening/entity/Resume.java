@@ -4,6 +4,7 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.Column;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -20,7 +21,9 @@ public class Resume {
     private String candidateName;
     private String email;
     private String skills;
-    private int experience;
+    @Column(columnDefinition = "TEXT")
+    private String projects;
+    private double experience;
     private String experienceDetails;
     private String education;
     @jakarta.persistence.Column(columnDefinition = "TEXT")

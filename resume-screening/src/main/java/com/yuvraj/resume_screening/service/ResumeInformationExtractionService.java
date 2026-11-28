@@ -72,15 +72,24 @@ public class ResumeInformationExtractionService {
 
         // Extract experience duration in years
         Pattern experiencePattern = Pattern.compile(
-                "(?i)(\\d+)\\+?\\s*(years?|yrs?)\\b"
+                "(?i)(\\d+(?:\\.\\d+)?)\\+?\\s*(years?|yrs?|months?|mos?)\\b"
         );
 
         Matcher experienceMatcher = experiencePattern.matcher(text);
 
         if (experienceMatcher.find()) {
-            resume.setExperience(
-                    Integer.parseInt(experienceMatcher.group(1))
-            );
+            double duration = Double.parseDouble(experienceMatcher.group(1));
+            String unit = experienceMatcher.group(2).toLowerCase();
+
+            double experienceInYears;
+
+            if (unit.startsWith("year") || unit.startsWith("yr")) {
+                experienceInYears = duration;
+            } else {
+                experienceInYears = duration / 12.0;
+            }
+
+            resume.setExperience(experienceInYears);
         }
 
 
@@ -97,6 +106,21 @@ public class ResumeInformationExtractionService {
 
             if (!details.isEmpty()) {
                 resume.setExperienceDetails(details);
+            }
+        }
+
+        // Extract Projects section
+        Pattern projectsPattern = Pattern.compile(
+                "(?im)^\\h*PROJECTS\\h*\\R([\\s\\S]*?)(?=^\\h*(?:CERTIFICATIONS|EXPERIENCE|EDUCATION|SKILLS)\\h*$|\\z)"
+        );
+
+        Matcher projectsMatcher = projectsPattern.matcher(text);
+
+        if (projectsMatcher.find()) {
+            String projects = projectsMatcher.group(1).trim();
+
+            if (!projects.isEmpty()) {
+                resume.setProjects(projects);
             }
         }
 
