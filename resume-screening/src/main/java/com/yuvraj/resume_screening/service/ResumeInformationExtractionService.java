@@ -93,9 +93,12 @@ public class ResumeInformationExtractionService {
         }
 
 
-        // Extract the Experience section details
+
+
+// Extract the Experience section details
+
         Pattern experienceDetailsPattern = Pattern.compile(
-                "(?im)^\\h*EXPERIENCE\\h*\\R([\\s\\S]*?)(?=^\\h*(?:CERTIFICATIONS|EDUCATION|PROJECTS)\\h*$|\\z)"
+                "(?im)^\\h*(?:PROFESSIONAL\\h+)?EXPERIENCE\\h*\\R([\\s\\S]*?)(?=^\\h*(?:SKILLS|TECHNICAL\\h+SKILLS|CERTIFICATIONS|EDUCATION|PROJECTS|PROFESSIONAL\\h+SUMMARY|SUMMARY)\\h*$|\\z)"
         );
 
         Matcher experienceDetailsMatcher =
@@ -108,6 +111,9 @@ public class ResumeInformationExtractionService {
                 resume.setExperienceDetails(details);
             }
         }
+
+
+
 
         // Extract Projects section
         Pattern projectsPattern = Pattern.compile(

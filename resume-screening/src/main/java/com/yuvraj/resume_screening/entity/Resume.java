@@ -24,6 +24,7 @@ public class Resume {
     @Column(columnDefinition = "TEXT")
     private String projects;
     private double experience;
+    @Column(columnDefinition = "TEXT")
     private String experienceDetails;
     private String education;
     @jakarta.persistence.Column(columnDefinition = "TEXT")
