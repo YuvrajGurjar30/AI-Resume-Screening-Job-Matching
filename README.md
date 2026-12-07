@@ -1,406 +1,248 @@
-# 🤖 AI-Based Resume Screening & Job Matching
+# HireX – AI-Powered Resume Screening & Job Matching System
 
-An intelligent recruitment support system designed to automate resume processing, extract candidate information, and match candidates with suitable job requirements.
+HireX is an intelligent recruitment support system designed to simplify the initial resume screening and candidate selection process. It allows recruiters to upload resumes, extract candidate information, manage job requirements, and identify suitable candidates through automated resume-to-job matching.
 
-The project is being developed as a final-year B.Tech CSE project using **Spring Boot, MySQL, and AI/NLP-based techniques**.
+The application combines a **Spring Boot backend, MySQL database, and React-based recruiter dashboard** to provide an integrated recruitment management experience.
 
 ## 📌 Project Overview
 
-Recruiters often have to review a large number of resumes for a single job opening. Manually screening resumes can be time-consuming and makes it difficult to consistently identify candidates whose skills and experience match a particular job description.
+Recruiters often receive a large number of resumes for a single job opening. Manually reviewing every resume can be time-consuming and makes it difficult to consistently identify candidates who meet the required job criteria.
 
-This project aims to build a backend-driven recruitment system that can:
-
-* 📄 Upload and process resumes
-* 🔍 Extract useful information from resumes
-* 🧠 Analyze candidate skills and qualifications
-* 💼 Compare resumes with job descriptions
-* 📊 Calculate candidate-job matching scores
-* 👨‍💼 Help recruiters shortlist relevant candidates
+HireX addresses this challenge by providing a centralized platform that processes resumes, extracts relevant candidate information, compares skills against job requirements, and ranks candidates based on their matching scores.
 
 ### Basic Workflow
 
 ```text
-Resume Upload
-     ↓
-PDF Text Extraction
-     ↓
-Resume Data Processing
-     ↓
-Skill & Information Extraction
-     ↓
-Job Description Matching
-     ↓
-Candidate Match Score
-     ↓
-Recruiter Review
+       Resume Upload (PDF)
+               ↓
+       PDF Text Extraction
+               ↓
+     Resume Information Extraction
+               ↓
+        Candidate Data Storage
+               ↓
+        Job Requirement Creation
+               ↓
+       Resume-Job Skill Matching
+               ↓
+        Matching Percentage
+               ↓
+        Candidate Ranking
+               ↓
+        Recruiter Dashboard
 ```
 
----
-
-## 🎯 Objectives
+## 🎯 Project Objectives
 
 1. Automate the initial resume screening process.
 2. Extract relevant information from uploaded resumes.
-3. Identify candidate skills, education, and experience.
-4. Compare candidate profiles with job requirements.
-5. Generate a meaningful job-match score.
-6. Provide REST APIs for resume and recruitment operations.
-7. Build a scalable backend that can later be connected to a web-based recruiter dashboard.
+3. Store candidate profiles in a centralized database.
+4. Allow recruiters to create and manage job requirements.
+5. Compare candidate skills with job-specific requirements.
+6. Calculate candidate-job matching percentages.
+7. Rank candidates according to their matching scores.
+8. Provide an interactive dashboard for recruitment management.
 
----
+## ✨ Implemented Features
 
-## ✨ Planned Features
+### 1. Resume Management
 
-### Resume Management
+- Upload candidate resumes in PDF format.
+- Extract and store resume information.
+- Retrieve uploaded resume records.
+- Display candidate information through the dashboard.
+- Search resumes using the dashboard search functionality.
 
-* Upload resume files
-* Store resume information
-* View all uploaded resumes
-* View individual resume details
-* Delete resume records
+### 2. Resume Information Extraction
 
-### Resume Processing
+The system processes uploaded PDF resumes using Apache PDFBox and extracts relevant information.
 
-* PDF text extraction
-* Resume content processing
-* Candidate information extraction
-* Skill extraction
+Supported information includes:
 
-### Job Matching
+- Candidate name
+- Email address
+- Technical skills
+- Education details
+- Project information
+- Experience details
+- Extracted resume text
 
-* Job description management
-* Resume-to-job comparison
-* Skill matching
-* Candidate-job compatibility score
-* Candidate ranking based on matching criteria
+### 3. Job Management
 
-### Recruiter Dashboard
+- Create new job listings.
+- Store job titles and descriptions.
+- Define required technical skills.
+- Specify required experience.
+- Retrieve available job listings.
 
-* View candidates
-* Search and filter candidates
-* View matching scores
-* Review extracted resume information
+### 4. Resume-Job Matching
 
----
+- Compare candidate skills against job requirements.
+- Identify matched skills.
+- Identify missing skills.
+- Calculate matching percentages.
+- Generate candidate-job matching results.
+
+The current matching implementation uses skill-based keyword comparison.
+
+### 5. Candidate Ranking
+
+- Rank candidates for a selected job.
+- Display candidate matching percentages.
+- Identify candidates with stronger skill matches.
+- Present ranked candidates through the recruiter dashboard.
+
+### 6. Recruiter Dashboard
+
+The React-based dashboard provides:
+
+- Overview of resume records.
+- Job listing management.
+- Candidate matching results.
+- Candidate ranking information.
+- Resume and job search.
+- Application and technology details.
 
 ## 🛠️ Technology Stack
 
+### Frontend
+
+- **React.js** – User interface development.
+- **Vite** – Frontend development and build tool.
+- **JavaScript** – Application functionality.
+- **CSS** – Responsive styling.
+- **Lucide React** – Interface icons.
+- **Recharts** – Data visualization library.
+
 ### Backend
 
-* **Java**
-* **Spring Boot**
-* **Spring Web**
-* **Spring Data JPA**
-* **Hibernate**
+- **Java** – Backend programming language.
+- **Spring Boot** – Backend application framework.
+- **Spring Web** – REST API development.
+- **Spring Data JPA** – Database operations.
+- **Hibernate** – ORM framework.
+- **Apache PDFBox** – PDF text extraction.
 
 ### Database
 
-* **MySQL**
+- **MySQL** – Relational database management.
 
-### Resume Processing
+### Development and Testing Tools
 
-* **Apache PDFBox** — PDF text extraction
-* **NLP techniques** — planned
+- IntelliJ IDEA
+- Maven
+- Postman
+- Git
+- GitHub
+- Node.js and npm
 
-### API Testing
-
-* **Postman**
-
-### Development Tools
-
-* **IntelliJ IDEA**
-* **Git**
-* **GitHub**
-* **Maven**
-
----
-
-## 🏗️ Current Project Structure
+## 🏗️ Project Structure
 
 ```text
 AI-Resume-Screening-Job-Matching/
 │
-├── README.md
+├── frontend/
+│   ├── public/
+│   ├── src/
+│   │   ├── assets/
+│   │   ├── App.jsx
+│   │   ├── App.css
+│   │   ├── index.css
+│   │   └── main.jsx
+│   ├── index.html
+│   ├── package.json
+│   └── vite.config.js
 │
 └── resume-screening/
-    │
     ├── pom.xml
     │
     └── src/
         └── main/
             ├── java/
-            │   └── com/
-            │       └── yuvraj/
-            │           └── resume_screening/
-            │               │
-            │               ├── ResumeScreeningApplication.java
-            │               │
-            │               ├── controller/
-            │               │   ├── TestController.java
-            │               │   ├── ResumeController.java
-            │               │   └── FileUploadController.java
-            │               │
-            │               ├── entity/
-            │               │   └── Resume.java
-            │               │
-            │               ├── repository/
-            │               │   └── ResumeRepository.java
-            │               │
-            │               └── service/
-            │                   ├── ResumeService.java
-            │                   └── PdfTextExtractionService.java
+            │   └── com/yuvraj/resume_screening/
+            │       ├── ResumeScreeningApplication.java
+            │       ├── CorsConfig.java
+            │       │
+            │       ├── controller/
+            │       │   ├── ResumeController.java
+            │       │   ├── FileUploadController.java
+            │       │   ├── JobController.java
+            │       │   └── ResumeJobMatchingController.java
+            │       │
+            │       ├── dto/
+            │       │   └── MatchResult.java
+            │       │
+            │       ├── entity/
+            │       │   ├── Resume.java
+            │       │   └── Job.java
+            │       │
+            │       ├── repository/
+            │       │   ├── ResumeRepository.java
+            │       │   └── JobRepository.java
+            │       │
+            │       └── service/
+            │           ├── ResumeService.java
+            │           ├── ResumeInformationExtractionService.java
+            │           └── ResumeJobMatchingService.java
             │
             └── resources/
                 └── application.properties
 ```
 
----
+## 🔗 Available REST API Endpoints
 
-## 🚀 Currently Implemented
+The backend exposes REST APIs for resume processing, job management, and candidate matching.
 
-### ✅ Week 1 — Backend Setup & Resume Upload
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/upload` | Upload a PDF resume and process its information |
+| GET | `/resumes` | Retrieve all resume records |
+| GET | `/jobs` | Retrieve all job listings |
+| POST | `/jobs` | Create a new job |
+| GET | `/matching/{resumeId}/{jobId}` | Match a resume with a specific job |
+| GET | `/matching/rank/{jobId}` | Retrieve ranked candidates for a job |
 
-The first development phase has been completed.
-
-Implemented:
-
-* Spring Boot backend setup
-* MySQL database integration
-* Resume entity
-* JPA repository
-* Service layer
-* REST controllers
-* Resume CRUD APIs
-* PDF resume upload API
-* Local resume file storage
-* Environment-variable based database password configuration
-* API testing using Postman
-
-### ✅ Week 2 — PDF Text Extraction
-
-The second development phase has been completed.
-
-Implemented:
-
-* Apache PDFBox integration
-* PDF text extraction from uploaded resumes
-* Extracted resume text storage in MySQL
-* Database support for large resume text content
-* PDF processing tested successfully through Postman
-
-### Available APIs
-
-| Method | Endpoint        | Purpose                            |
-| ------ | --------------- | ---------------------------------- |
-| GET    | `/`             | Check backend status               |
-| POST   | `/resumes`      | Save resume information            |
-| GET    | `/resumes`      | Get all resumes                    |
-| GET    | `/resumes/{id}` | Get resume by ID                   |
-| DELETE | `/resumes/{id}` | Delete resume                      |
-| POST   | `/upload`       | Upload resume PDF and extract text |
-
----
-
-## 📅 Development Roadmap
-
-### Week 1 — Backend Foundation ✅
-
-* [x] Spring Boot project setup
-* [x] MySQL integration
-* [x] Resume entity
-* [x] Repository and service layer
-* [x] Resume REST APIs
-* [x] PDF upload functionality
-* [x] GitHub repository setup
-
-### Week 2 — PDF Text Extraction ✅
-
-* [x] Add PDFBox
-* [x] Extract text from uploaded resumes
-* [x] Store extracted text in database
-* [x] Test PDF processing through Postman
-
-### Week 3 — Resume Information Extraction
-
-* [ ] Extract candidate name
-* [ ] Extract email
-* [ ] Identify skills
-* [ ] Extract education
-* [ ] Extract experience information
-
-### Week 4 — Job Description Module
-
-* [ ] Create job entity
-* [ ] Add job description APIs
-* [ ] Store job requirements
-* [ ] Process required skills
-
-### Week 5 — Resume & Job Matching
-
-* [ ] Compare resume skills with job requirements
-* [ ] Implement matching logic
-* [ ] Generate match percentage
-* [ ] Store matching results
-
-### Week 6 — Candidate Ranking
-
-* [ ] Rank candidates according to match score
-* [ ] Add filtering and searching
-* [ ] Improve matching algorithm
-
-### Week 7+ — Frontend & Final Improvements
-
-* [ ] Recruiter dashboard
-* [ ] Candidate management interface
-* [ ] Match score visualization
-* [ ] UI improvements
-* [ ] Testing and bug fixing
-* [ ] Documentation
-* [ ] Final project presentation preparation
-
----
-
-## 🔐 Security
-
-Sensitive database credentials are **not stored directly in the source code**.
-
-Database credentials are loaded using environment variables:
-
-```properties
-spring.datasource.password=${DB_PASSWORD}
-```
-
-This helps prevent sensitive credentials from being exposed through the GitHub repository.
-
----
-
-## 🧪 API Testing
-
-The backend APIs are tested using **Postman**.
-
-Example:
-
-```http
-GET http://localhost:8080/resumes
-```
-
-For PDF upload:
+### Resume Upload
 
 ```http
 POST http://localhost:8080/upload
 ```
 
-Use **form-data** with:
+Request format: `multipart/form-data`
 
-```text
-Key: file
-Type: File
-Value: Select a PDF resume
+| Key | Type |
+|---|---|
+| file | File (PDF) |
+
+### Create Job
+
+```http
+POST http://localhost:8080/jobs
 ```
 
-The uploaded PDF is stored locally, its text is extracted using Apache PDFBox, and the extracted text is saved in the MySQL database.
-
-Example response:
+Example JSON:
 
 ```json
-[
-  {
-    "id": 3,
-    "fileName": "test_resume.pdf",
-    "candidateName": "Yuvraj Singh",
-    "email": "yuvraj@example.com",
-    "skills": "Java, Spring Boot, MySQL, React",
-    "experience": 1,
-    "education": "B.Tech CSE",
-    "resumeText": "Java Spring Boot developer with experience in backend development"
-  }
-]
+{
+  "jobTitle": "Java Backend Developer",
+  "requiredSkills": "Java, Spring Boot, MySQL, REST API, Hibernate",
+  "experienceRequired": 1.0,
+  "jobDescription": "Looking for a Java backend developer with knowledge of Spring Boot and MySQL."
+}
 ```
 
----
+### Retrieve Ranked Candidates
 
-## ⚙️ How to Run the Project
-
-### 1. Clone the Repository
-
-```bash
-git clone https://github.com/YuvrajGurjar30/AI-Resume-Screening-Job-Matching.git
+```http
+GET http://localhost:8080/matching/rank/1
 ```
 
-### 2. Open the Project
+The job ID identifies the job for which candidates are ranked.
 
-Open the cloned project in **IntelliJ IDEA**.
+## ⚙️ How the Matching System Works
 
-### 3. Configure MySQL
+HireX compares the skills extracted from a candidate's resume with the skills specified in a job listing.
 
-Create the database:
+The current matching percentage is calculated using the following formula:
 
-```sql
-CREATE DATABASE resume_screening;
-```
-
-Configure the database connection in:
-
-```text
-resume-screening/src/main/resources/application.properties
-```
-
-The database password should be provided through the `DB_PASSWORD` environment variable.
-
-### 4. Run the Application
-
-Run:
-
-```text
-ResumeScreeningApplication.java
-```
-
-The backend will start on:
-
-```text
-http://localhost:8080
-```
-
-### 5. Test the Backend
-
-Use Postman to test the available REST APIs.
-
-For PDF upload, send a `POST` request to `/upload` using **form-data** with the key `file` and select a PDF resume.
-
----
-
-## 🔮 Future Scope
-
-The system can be further extended with:
-
-* Advanced NLP-based resume parsing
-* Semantic resume-job matching
-* Machine learning-based candidate scoring
-* Recruiter dashboard
-* Candidate search and filtering
-* Multiple job postings
-* Authentication and role-based access
-* Resume analytics
-* Cloud storage for resumes
-* Deployment using cloud platforms
-
----
-
-## 👨‍💻 Developer
-
-**Yuvraj Singh**
-
-B.Tech CSE — Artificial Intelligence & Machine Learning / IIOT
-
-GLA University, Mathura
-
----
-
-## 📌 Project Status
-
-🚧 **Currently under active development**
-
-> Week 1 — Backend foundation and resume upload completed successfully.
-> Week 2 — PDF text extraction and database storage completed successfully.
-
-More features will be added incrementally throughout the development cycle.
+**
